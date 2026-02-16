@@ -1,0 +1,304 @@
+/* =========================
+   Reset + Variables
+========================= */
+* { box-sizing: border-box; }
+
+:root{
+  --bg: #0b1220;
+  --bg2: #0a1630;
+
+  --card: rgba(255,255,255,0.94);
+  --card2: rgba(255,255,255,0.80);
+
+  --text: #0f172a;
+  --muted: #475569;
+  --border: rgba(15, 23, 42, 0.12);
+
+  --shadow: 0 18px 45px rgba(0,0,0,0.35);
+  --shadow2: 0 10px 25px rgba(15,23,42,0.10);
+
+  --primary: #2563eb;
+  --primary2: #1d4ed8;
+
+  --danger: #ef4444;
+  --danger2: #dc2626;
+
+  --fav: #f59e0b;
+  --favBg: rgba(245, 158, 11, 0.12);
+
+  --radius: 18px;
+}
+
+/* =========================
+   Fondo + centrado global
+========================= */
+body{
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  min-height: 100svh; /* mejor en móviles */
+
+  background:
+    radial-gradient(900px 600px at 15% 10%, rgba(99,102,241,0.30), transparent 55%),
+    radial-gradient(900px 600px at 85% 20%, rgba(14,165,233,0.30), transparent 55%),
+    linear-gradient(140deg, var(--bg) 0%, var(--bg2) 100%);
+
+  /* Centrado completo en pantallas grandes */
+  display: grid;
+  place-items: center;
+
+  /* Para que en cel no quede pegado a los bordes */
+  padding: 18px;
+}
+
+/* =========================
+   Contenedor principal
+========================= */
+.app{
+  width: min(980px, 100%);   /* nunca más ancho que 980, nunca se sale */
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: clamp(16px, 3vw, 28px);
+  backdrop-filter: blur(10px);
+}
+
+/* =========================
+   Header
+========================= */
+.header{
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.header h1{
+  margin: 0;
+  font-size: clamp(22px, 4vw, 34px);
+  letter-spacing: -0.02em;
+}
+
+.subtitle{
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* =========================
+   Paneles
+========================= */
+.panel{
+  background: rgba(255,255,255,0.92);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: var(--shadow2);
+  margin-top: 14px;
+}
+
+.panel h2{
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+/* =========================
+   Form
+========================= */
+.form{
+  display: grid;
+  gap: 12px;
+}
+
+.row{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+label{
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+input{
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.98);
+  border-radius: 12px;
+  padding: 11px 12px;
+  outline: none;
+  font-size: 14px;
+  color: var(--text);
+  box-shadow: 0 8px 18px rgba(15,23,42,0.06);
+  transition: box-shadow .2s ease, border-color .2s ease;
+}
+
+input::placeholder{ color: #94a3b8; }
+
+input:focus{
+  border-color: rgba(37, 99, 235, 0.45);
+  box-shadow: 0 14px 25px rgba(37,99,235,0.16);
+}
+
+/* Error */
+.error{
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.22);
+  color: #991b1b;
+  font-size: 13px;
+}
+
+/* =========================
+   Botones
+========================= */
+.btn{
+  border: none;
+  border-radius: 12px;
+  padding: 11px 14px;
+  cursor: pointer;
+  font-weight: 650;
+  transition: transform .08s ease, filter .15s ease;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn:active{ transform: translateY(1px); }
+
+.btn-primary{
+  background: linear-gradient(135deg, var(--primary), var(--primary2));
+  color: white;
+}
+
+.btn-primary:hover{ filter: brightness(1.05); }
+
+.btn-secondary{
+  background: rgba(37, 99, 235, 0.10);
+  color: #1d4ed8;
+  border: 1px solid rgba(37, 99, 235, 0.18);
+}
+
+.btn-danger{
+  background: linear-gradient(135deg, var(--danger), var(--danger2));
+  color: white;
+}
+
+.btn-danger:hover{ filter: brightness(1.05); }
+
+/* =========================
+   Lista + vacío
+========================= */
+.list{
+  display: grid;
+  gap: 12px;
+}
+
+.empty{
+  margin: 0;
+  padding: 14px 12px;
+  border-radius: 14px;
+  background: var(--card2);
+  border: 1px dashed rgba(15, 23, 42, 0.18);
+  color: var(--muted);
+  text-align: center;
+}
+
+/* =========================
+   Tarjeta Contacto
+========================= */
+.contact-card{
+  background: rgba(255,255,255,0.98);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: var(--shadow2);
+
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.contact-card.is-favorite{
+  border-color: rgba(5, 27, 168, 0.386);
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.94));
+}
+
+.contact-main{ min-width: 0; }
+
+.contact-name{
+  margin: 0 0 6px;
+  font-size: 16px;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.contact-phone{
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Badge favorito */
+.badge{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--favBg);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  color: #e65c05;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* acciones */
+.contact-actions{
+  display: grid;
+  gap: 8px;
+  min-width: 170px;
+}
+
+/* =========================
+   Responsive (tablet / mobile)
+========================= */
+@media (max-width: 760px){
+  body{
+    /* en móvil se sigue centrando pero con más aire */
+    padding: 14px;
+  }
+
+  .row{
+    grid-template-columns: 1fr;
+  }
+
+  .contact-card{
+    grid-template-columns: 1fr;
+  }
+
+  .contact-actions{
+    min-width: unset;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 420px){
+  .app{
+    padding: 14px;
+  }
+
+  .panel{
+    padding: 14px;
+  }
+
+  .contact-actions{
+    grid-template-columns: 1fr;
+  }
+}

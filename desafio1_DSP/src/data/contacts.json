@@ -1,0 +1,5 @@
+[
+  { "id": "PA250105", "PrimerNombre": "Anderson", "Apellido": "Alfaro", "Telefono": "7590-8557", "favorito": true },
+  { "id": "LL250088", "PrimerNombre": "Ana", "Apellido": "Lopez", "Telefono": "6033-5290", "favorito": false },
+  { "id": "OP250022", "PrimerNombre": "Jesus", "Apellido": "Paz", "Telefono": "7590-8877", "favorito": true }
+]
